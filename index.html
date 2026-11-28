@@ -142,25 +142,53 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
 <script>
 // ─── Config (edit this block, then commit) ───
 const CONFIG = {
-  // Total budget from the funding letters: Rs. 16,400 x 29 travellers
-  perPerson: 16400,
-  travellers: 29,
-  goal: 475600,
+  // Total budget from the funding letters: Rs. 17,000 x 23 travellers
+  perPerson: 17000,
+  travellers: 23,
   departure: "2027-01-16T00:00:00+05:30",
-  updated: "10 Nov 2026",
-  // Add one line per new contribution; the total is summed automatically
-  contributions: [
-    { label: "MCA Fest ’26 stall profits (8 stalls)", amount: 8875 },
-    { label: "Anonymous donor", amount: 1000 }
-  ],
+  donationsFile: "donations.txt",   // edit this text file to add new donations
   ticketPrice: 2600,   // one-way Guwahati to Bengaluru, per person
   mealPerDay: 300
 };
+CONFIG.goal = CONFIG.perPerson * CONFIG.travellers;
+
+// Parses donations.txt. One donation per line: Label | Amount
+// Lines starting with # are comments. Optional line:  updated: 28 Nov 2026
+function parseDonations(text) {
+  const out = { contributions: [], updated: "" };
+  text.split(/\r?\n/).forEach(raw => {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) return;
+    const u = line.match(/^updated\s*:\s*(.+)$/i);
+    if (u) { out.updated = u[1].trim(); return; }
+    const i = line.lastIndexOf("|");
+    if (i < 0) return;
+    const label = line.slice(0, i).trim();
+    const amount = parseFloat(line.slice(i + 1).replace(/[₹,\s]|rs\.?/gi, ""));
+    if (label && isFinite(amount)) out.contributions.push({ label, amount });
+  });
+  return out;
+}
+
+async function loadDonations() {
+  try {
+    const r = await fetch(CONFIG.donationsFile + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    return parseDonations(await r.text());
+  } catch (e) {
+    console.error("Could not load donations file", e);
+    return { contributions: [], updated: "", failed: true };
+  }
+}
 
 // ─── Helpers ───
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+loadDonations().then(data => {
+CONFIG.contributions = data.contributions;
+CONFIG.updated = data.updated || (data.failed ? "(could not load donations.txt)" : "—");
 const raised = CONFIG.contributions.reduce((s, c) => s + c.amount, 0);
 const goal = CONFIG.goal;
 const pct = Math.min(100, raised / goal * 100);
@@ -208,7 +236,7 @@ $("facts").innerHTML =
   "<li>🎓 <b>" + (raised / CONFIG.perPerson * 100).toFixed(0) + "%</b> of one traveller’s full 13-day trip (" + inr(CONFIG.perPerson) + ")</li>";
 
 $("sources").innerHTML = CONFIG.contributions.map(c =>
-  '<div class="src"><span>' + c.label + "</span><em>" + inr(c.amount) + "</em></div>").join("");
+  '<div class="src"><span>' + esc(c.label) + "</span><em>" + inr(c.amount) + "</em></div>").join("");
 
 // ─── Animations ───
 const minShow = Math.max(pct, 1.5);
@@ -245,6 +273,7 @@ $("train").addEventListener("click", () => {
   setTimeout(() => h.textContent = "Tap the train 🎉", 1800);
 });
 if (pct >= 100 && !matchMedia('(prefers-reduced-motion: reduce)').matches) confetti();
+});
 </script>
 </body>
 </html>
