@@ -34,11 +34,11 @@ body{margin:0;color:var(--ink);font-family:"Fredoka",ui-rounded,"Segoe UI",syste
 main{max-width:860px;margin:0 auto;padding:0 18px 60px}
 
 /* hero: sky, sun, palms and the pink pyramid */
-.hero{position:relative;overflow:hidden;background:var(--sky);margin:0 -18px 26px;padding:34px 18px 96px;text-align:center;
+.hero{position:relative;overflow:hidden;background:var(--sky);margin:0 -18px 26px;padding:88px 18px 96px;text-align:center;
   border-radius:0 0 36px 36px;isolation:isolate}
-.hero .sun{position:absolute;z-index:-1;width:84px;height:84px;border-radius:50%;background:var(--sun);right:12%;top:18px}
+.hero .sun{position:absolute;z-index:-1;width:56px;height:56px;border-radius:50%;background:var(--sun);right:8%;top:20px}
 .hero .pyr{position:absolute;z-index:-1;right:-30px;bottom:-4px;width:200px;height:120px;background:var(--coral);
-  clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.9}
+  clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.75}
 .hero .palms{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:100px;pointer-events:none}
 h1{font-size:clamp(1.7rem,5vw,2.6rem);margin:0 0 4px;position:relative}
 .sub{color:var(--ink);opacity:.8;margin:0;position:relative}
@@ -47,7 +47,7 @@ h1{font-size:clamp(1.7rem,5vw,2.6rem);margin:0 0 4px;position:relative}
 .big{text-align:center;margin-top:-64px;position:relative;z-index:2}
 .amount{font-size:clamp(2.8rem,13vw,5.5rem);font-weight:700;color:var(--accent);line-height:1}
 .of{color:var(--muted);font-size:1.1rem;margin-top:6px}
-.msg{margin-top:14px;font-size:1.15rem;font-weight:600;display:inline-block;background:color-mix(in srgb,var(--sun) 55%,transparent);padding:6px 16px;border-radius:999px}
+.msg{margin-top:14px;font-size:1.15rem;font-weight:600;display:inline-block;color:var(--ink);background:color-mix(in srgb,var(--sun) 55%,transparent);padding:6px 16px;border-radius:999px}
 
 /* train track */
 .route{position:relative;height:120px;margin:10px 14px 0}
@@ -62,8 +62,11 @@ h1{font-size:clamp(1.7rem,5vw,2.6rem);margin:0 0 4px;position:relative}
 .stop.on i{border-color:var(--good);background:var(--palm)}
 .stop b{font-weight:600}
 .stop.on b{color:var(--good)}
-.stop.first{transform:translateX(-20%)}
-.stop.last{transform:translateX(-80%)}
+.stop{white-space:nowrap;width:auto}
+.stop.first{transform:none;text-align:left}
+.stop.first i{margin-left:0}
+.stop.last{transform:translateX(-100%);text-align:right}
+.stop.last i{margin-right:0;margin-left:auto}
 .hint{text-align:center;color:var(--muted);font-size:.85rem;margin:6px 0 0}
 
 /* stats: one pastel per tile */
@@ -80,6 +83,7 @@ h1{font-size:clamp(1.7rem,5vw,2.6rem);margin:0 0 4px;position:relative}
   .stat:nth-child(1){background:#3f6b57}.stat:nth-child(2){background:#7a4f5c}
   .stat:nth-child(3){background:#3f5a94}.stat:nth-child(4){background:#7d7040}
   .stat{color:#fdf8ec}.stat span{color:#e4e6f4}
+  .msg{background:color-mix(in srgb,var(--sun) 22%,var(--card))}
 }
 h2{font-size:1.25rem;margin:0 0 12px}
 .facts{margin:0;padding-left:20px}
@@ -91,7 +95,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
 .bit{position:fixed;top:-30px;font-size:1.6rem;pointer-events:none;animation:fall linear forwards;z-index:9}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
 @media (prefers-reduced-motion:reduce){.fill,.train{transition:none}}
-@media (max-width:520px){.hero .pyr{width:140px;height:84px}.hero .sun{width:60px;height:60px}}
+@media (max-width:520px){.hero{padding-top:72px}.hero .pyr{width:120px;height:72px}.hero .sun{width:44px;height:44px;top:16px}.stop{font-size:.72rem}.route{margin:10px 8px 0}}
 </style>
 </head>
 <body>
@@ -104,7 +108,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
 <g fill="var(--palm-d)"><ellipse cx="-14" cy="-60" rx="15" ry="4" transform="rotate(-25 1 -58)"/><ellipse cx="16" cy="-60" rx="15" ry="4" transform="rotate(25 1 -58)"/><ellipse cx="-10" cy="-68" rx="13" ry="3.5" transform="rotate(-60 1 -58)"/><ellipse cx="12" cy="-68" rx="13" ry="3.5" transform="rotate(60 1 -58)"/><ellipse cx="1" cy="-72" rx="12" ry="3.5" transform="rotate(90 1 -58)"/></g></g></defs>
       <use href="#p" transform="translate(40 100) scale(1.2)"/>
       <use href="#p" transform="translate(110 100) scale(.85)"/>
-      <use href="#p" transform="translate(360 100) scale(1)"/>
+      <use href="#p" transform="translate(190 100) scale(1)"/>
     </svg>
     <h1>🎒 Bengaluru · Goa · Mumbai or bust!</h1>
     <p class="sub">MCA 3rd Semester · St. Anthony’s College · 16–28 January 2027</p>
@@ -114,6 +118,11 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
     <div class="amount" id="amount">₹0</div>
     <div class="of">raised of <span id="goal"></span></div>
     <div class="msg" id="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>💰 Where it came from</h2>
+    <div id="sources"></div>
   </section>
 
   <section class="card">
@@ -131,10 +140,6 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
     <ul class="facts" id="facts"></ul>
   </section>
 
-  <section class="card">
-    <h2>💰 Where it came from</h2>
-    <div id="sources"></div>
-  </section>
 
   <footer>Last updated <span id="updated"></span> · Built by the MCA class 💛</footer>
 </main>
@@ -147,10 +152,17 @@ const CONFIG = {
   travellers: 23,
   departure: "2027-01-16T00:00:00+05:30",
   donationsFile: "donations.txt",   // edit this text file to add new donations
-  ticketPrice: 2600,   // one-way Guwahati to Bengaluru, per person
+  // Train fares per person
+  fares: [
+    { leg: "Guwahati → Bengaluru", price: 2980 },
+    { leg: "Bengaluru → Goa", price: 400 },
+    { leg: "Goa → Mumbai", price: 460 },
+    { leg: "Mumbai → Guwahati", price: 2600 }
+  ],
   mealPerDay: 300
 };
 CONFIG.goal = CONFIG.perPerson * CONFIG.travellers;
+CONFIG.travelPerPerson = CONFIG.fares.reduce((a, f) => a + f.price, 0);   // 6,440
 
 // Parses donations.txt. One donation per line: Label | Amount
 // Lines starting with # are comments. Optional line:  updated: 28 Nov 2026
@@ -228,12 +240,14 @@ $("stats").innerHTML = [
   [inr(perDay), "needed per day"]
 ].map(([v, l]) => '<div class="stat"><strong>' + v + "</strong><span>" + l + "</span></div>").join("");
 
-const tickets = Math.floor(raised / CONFIG.ticketPrice);
-const meals = Math.floor(raised / CONFIG.mealPerDay);
+const N = CONFIG.travellers;
+const tickets = Math.min(N, Math.floor(raised / CONFIG.travelPerPerson));
+const foodDays = raised / (CONFIG.mealPerDay * N);
+const funded = Math.floor(raised / CONFIG.perPerson);
 $("facts").innerHTML =
-  "<li>🚆 <b>" + tickets + "</b> one-way train tickets from Guwahati to Bengaluru</li>" +
-  "<li>🍛 <b>" + meals + "</b> days of food for one person</li>" +
-  "<li>🎓 <b>" + (raised / CONFIG.perPerson * 100).toFixed(0) + "%</b> of one traveller’s full 13-day trip (" + inr(CONFIG.perPerson) + ")</li>";
+  "<li>🚆 <b>" + tickets + " of " + N + "</b> travellers’ full train journeys, all four legs (" + inr(CONFIG.travelPerPerson) + " each)</li>" +
+  "<li>🍛 <b>" + foodDays.toFixed(1) + "</b> days of food for all " + N + " of us (" + inr(CONFIG.mealPerDay) + " per person per day)</li>" +
+  "<li>🎓 <b>" + funded + " of " + N + "</b> travellers’ full 13-day trips paid for (" + inr(CONFIG.perPerson) + " each)</li>";
 
 $("sources").innerHTML = CONFIG.contributions.map(c =>
   '<div class="src"><span>' + esc(c.label) + "</span><em>" + inr(c.amount) + "</em></div>").join("");
