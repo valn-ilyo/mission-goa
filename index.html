@@ -147,8 +147,6 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
 <script>
 // ─── Config (edit this block, then commit) ───
 const CONFIG = {
-  // Total budget from the funding letters: Rs. 17,000 x 23 travellers
-  perPerson: 17000,
   travellers: 23,
   departure: "2027-01-16T00:00:00+05:30",
   donationsFile: "donations.txt",   // edit this text file to add new donations
@@ -159,10 +157,18 @@ const CONFIG = {
     { leg: "Goa → Mumbai", price: 460 },
     { leg: "Mumbai → Guwahati", price: 2600 }
   ],
-  mealPerDay: 300
+  mealPerDay: 300,
+  tripDays: 13,
+  // Other per-person costs from the budget estimate (Annexure 1)
+  localTransport: 2000,   // taxi / bus transfers, Rs. 1,000 x 2
+  accommodation: 1800,    // Rs. 300 x 6 nights
+  entryFees: 1500
 };
-CONFIG.goal = CONFIG.perPerson * CONFIG.travellers;
-CONFIG.travelPerPerson = CONFIG.fares.reduce((a, f) => a + f.price, 0);   // 6,440
+CONFIG.travelPerPerson = CONFIG.fares.reduce((a, f) => a + f.price, 0);   // 6,440 (actual train fares)
+CONFIG.foodPerPerson = CONFIG.mealPerDay * CONFIG.tripDays;               // 3,900
+// 6,440 + 2,000 + 1,800 + 3,900 + 1,500 = 15,640 per person
+CONFIG.perPerson = CONFIG.travelPerPerson + CONFIG.localTransport + CONFIG.accommodation + CONFIG.foodPerPerson + CONFIG.entryFees;
+CONFIG.goal = CONFIG.perPerson * CONFIG.travellers;                       // 3,59,720
 
 // Parses donations.txt. One donation per line: Label | Amount
 // Lines starting with # are comments. Optional line:  updated: 28 Nov 2026
@@ -247,7 +253,7 @@ const funded = Math.floor(raised / CONFIG.perPerson);
 $("facts").innerHTML =
   "<li>🚆 <b>" + tickets + " of " + N + "</b> travellers’ full train journeys, all four legs (" + inr(CONFIG.travelPerPerson) + " each)</li>" +
   "<li>🍛 <b>" + foodDays.toFixed(1) + "</b> days of food for all " + N + " of us (" + inr(CONFIG.mealPerDay) + " per person per day)</li>" +
-  "<li>🎓 <b>" + funded + " of " + N + "</b> travellers’ full 13-day trips paid for (" + inr(CONFIG.perPerson) + " each)</li>";
+  "<li>🎓 <b>" + funded + " of " + N + "</b> travellers’ full " + CONFIG.tripDays + "-day trips paid for (" + inr(CONFIG.perPerson) + " each)</li>";
 
 $("sources").innerHTML = CONFIG.contributions.map(c =>
   '<div class="src"><span>' + esc(c.label) + "</span><em>" + inr(c.amount) + "</em></div>").join("");
